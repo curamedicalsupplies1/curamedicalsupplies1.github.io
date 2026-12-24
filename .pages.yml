@@ -1,0 +1,71 @@
+# إعدادات لوحة التحكم (Pages CMS)
+# عشان تضيف قسم جديد: زوّد سطر في values تحت category
+media:
+  input: images
+  output: /images
+  extensions: [jpg, jpeg, png, webp]
+  rename: random
+  maxsize: 1MB
+
+content:
+  - name: products
+    label: المنتجات
+    type: collection
+    path: _data/products
+    format: json
+    filename: 'new-{year}{month}{day}{hour}{minute}{second}.json'
+    create:
+      label: إضافة منتج
+    operations:
+      rename: false
+    view:
+      primary: name
+      fields: [name, brand, model, category, active]
+      sort: [name, brand, category]
+      search: [name, brand, model, category]
+      default:
+        sort: category
+        order: asc
+    fields:
+      - name: name
+        label: اسم المنتج
+        type: string
+        required: true
+      - name: brand
+        label: الماركة
+        description: سيبها فاضية لو مفيش
+        type: string
+      - name: model
+        label: الموديل
+        description: سيبها فاضية لو مفيش
+        type: string
+      - name: category
+        label: القسم
+        type: select
+        required: true
+        options:
+          values:
+            - "أجهزة ضغط"
+            - "أجهزة بخار (نيبولايزر)"
+            - "سكر وأكسجين"
+            - "ترمومترات"
+            - "سرنجات ومحاليل"
+            - "جوانتيات وحماية"
+            - "جروح وتضميد"
+            - "تركيبات طبية"
+            - "دعامات وأربطة"
+            - "حركة ومساعدة"
+            - "مستهلكات الأجهزة"
+      - name: sizes
+        label: المقاسات
+        description: كل مقاس في خانة لوحده. سيبها فاضية لو مفيش مقاسات
+        type: string
+        list: true
+      - name: image
+        label: الصورة
+        description: صورة مربعة أقل من 1 ميجا. لو كبيرة، ابعتها لنفسك على الواتساب كصورة ونزلها
+        type: image
+      - name: active
+        label: يظهر في الموقع
+        type: boolean
+        default: true

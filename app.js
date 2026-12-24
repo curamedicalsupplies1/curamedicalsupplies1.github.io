@@ -1,4 +1,4 @@
-/* تشغيل الموقع. مش محتاج تعدل هنا: المنتجات في products.js والأرقام في config.js */
+/* تشغيل الموقع. مش محتاج تعدل هنا: المنتجات من لوحة التحكم والأرقام في config.js */
 (() => {
   'use strict';
 
@@ -11,8 +11,11 @@
 
   /* ---------- المنتجات ---------- */
   const broken = typeof PRODUCTS === 'undefined';
-  const products = (broken ? [] : PRODUCTS)
-    .filter(p => p && p.active === true && text(p.name))
+  const shown = (broken ? [] : PRODUCTS).filter(p => p && p.active === true && text(p.name));
+  // المنتج الجديد يظهر جنب منتجات قسمه
+  const order0 = [...new Set(shown.map(p => text(p.category)))];
+  const products = shown
+    .sort((a, b) => order0.indexOf(text(a.category)) - order0.indexOf(text(b.category)))
     .map((p, i) => ({
       i,
       name: text(p.name),
@@ -20,7 +23,7 @@
       model: text(p.model),
       category: text(p.category) || 'منتجات تانية',
       sizes: [].concat(p.sizes || []).map(text).filter(Boolean),
-      image: text(p.image)
+      image: text(p.image).split('/').pop()
     }));
   products.forEach(p => { p.id = [p.name, p.brand, p.model].join('|'); });
   const byId = id => products.find(p => p.id === id);
